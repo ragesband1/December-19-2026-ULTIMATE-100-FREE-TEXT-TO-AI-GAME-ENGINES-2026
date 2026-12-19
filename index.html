@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ULTIMATE 100 FREE TEXT-TO-AI GAME ENGINES 2026</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Orbitron & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Orbitron', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            cyber: {
+              bg: '#05060f',
+              panel: '#0b0f22',
+              cyan: '#00f5ff',
+              magenta: '#ff00e5',
+              green: '#00ff9d',
+              amber: '#ffb800',
+              red: '#ff2a6d',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --glow-cyan: 0 0 18px rgba(0, 245, 255, 0.55), 0 0 38px rgba(0, 245, 255, 0.25);
+      --glow-green: 0 0 18px rgba(0, 255, 157, 0.65), 0 0 38px rgba(0, 255, 157, 0.3);
+      --glow-magenta: 0 0 18px rgba(255, 0, 229, 0.6), 0 0 38px rgba(255, 0, 229, 0.25);
+      --glow-red: 0 0 20px rgba(255, 42, 109, 0.75);
+    }
+
+    html, body {
+      background-color: #05060f;
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Animated Cyberpunk Grid Background */
+    .cyber-grid {
+      background-image:
+        linear-gradient(to right, rgba(0, 245, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 0, 229, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .cyber-vignette {
+      background: radial-gradient(circle at 50% 0%, rgba(0, 245, 255, 0.12), transparent 55%),
+                  radial-gradient(circle at 100% 100%, rgba(255, 0, 229, 0.12), transparent 55%),
+                  radial-gradient(circle at 0% 80%, rgba(0, 255, 157, 0.08), transparent 50%);
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Multi-second ease glow hover transitions (2s ease) */
+    .engine-card {
+      background: linear-gradient(145deg, rgba(11, 15, 34, 0.92), rgba(7, 10, 24, 0.96));
+      border: 1px solid rgba(0, 245, 255, 0.22);
+      transition: all 2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .engine-card:hover {
+      border-color: rgba(0, 245, 255, 0.9);
+      box-shadow: var(--glow-cyan);
+      transform: translateY(-4px) scale(1.01);
+    }
+
+    .engine-card.visited-card {
+      border-color: rgba(0, 255, 157, 0.48);
+    }
+
+    .engine-card.visited-card:hover {
+      border-color: rgba(0, 255, 157, 1);
+      box-shadow: var(--glow-green);
+    }
+
+    .cyber-btn {
+      transition: all 2s ease;
+    }
+
+    .cyber-btn:hover {
+      box-shadow: var(--glow-cyan);
+      filter: brightness(1.18);
+    }
+
+    .cyber-btn-magenta:hover {
+      box-shadow: var(--glow-magenta);
+      filter: brightness(1.18);
+    }
+
+    .cyber-btn-green:hover {
+      box-shadow: var(--glow-green);
+      filter: brightness(1.18);
+    }
+
+    .cyber-btn-red:hover {
+      box-shadow: var(--glow-red);
+      filter: brightness(1.18);
+    }
+
+    /* Neon Text Glow */
+    .neon-title {
+      text-shadow: 0 0 12px rgba(0, 245, 255, 0.75), 0 0 28px rgba(255, 0, 229, 0.45);
+    }
+
+    .badge-visited {
+      background: rgba(0, 255, 157, 0.14);
+      color: #00ff9d;
+      border: 1px solid rgba(0, 255, 157, 0.65);
+      box-shadow: 0 0 12px rgba(0, 255, 157, 0.35);
+    }
+
+    .badge-not-visited {
+      background: rgba(0, 245, 255, 0.08);
+      color: #67e8f9;
+      border: 1px solid rgba(0, 245, 255, 0.3);
+    }
+
+    /* Shake & Lightning Flash on Wrong Password */
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      15%, 45%, 75% { transform: translateX(-10px); }
+      30%, 60%, 90% { transform: translateX(10px); }
+    }
+
+    .shake-error {
+      animation: shakeError 0.45s ease-in-out;
+      border-color: #ff2a6d !important;
+      box-shadow: var(--glow-red) !important;
+    }
+
+    @keyframes lightningFlash {
+      0% { opacity: 0; }
+      20% { opacity: 0.75; }
+      40% { opacity: 0.1; }
+      60% { opacity: 0.65; }
+      100% { opacity: 0; }
+    }
+
+    .lightning-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle, rgba(255, 42, 109, 0.55), rgba(0, 245, 255, 0.2), transparent);
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0;
+    }
+
+    .lightning-active {
+      animation: lightningFlash 0.55s ease-out;
+    }
+
+    /* Fullscreen Fireworks / Spark Canvas */
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #05060f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #00f5ff, #ff00e5);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyber-cyan selection:text-black">
+  <!-- Background Visual Layers -->
+  <div class="cyber-grid"></div>
+  <div class="cyber-vignette"></div>
+  <div id="lightningOverlay" class="lightning-overlay"></div>
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- Main App Container -->
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- Top HUD Header -->
+    <header class="rounded-2xl border border-cyber-cyan/30 bg-cyber-panel/85 backdrop-blur-md p-5 sm:p-6 mb-6 shadow-2xl">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyber-magenta/15 border border-cyber-magenta/40 text-cyber-magenta text-xs font-display tracking-widest mb-2">
+            <span class="w-2 h-2 rounded-full bg-cyber-green animate-pulse"></span>
+            2026 EDITION • PASSWORD-PROTECTED VAULT
+          </div>
+          <h1 class="font-display text-2xl sm:text-3xl lg:text-4xl font-black tracking-wide text-white neon-title">
+            ULTIMATE 100 FREE TEXT-TO-AI GAME ENGINES 2026
+          </h1>
+          <p class="text-slate-300 text-sm mt-1">
+            2D, 3D, Realistic &amp; No-Code AI Builders • Permanent Local History • <span class="text-cyber-cyan font-semibold">Mixed Asian</span> &amp; <span class="text-cyber-magenta font-semibold">Doom (Avengers-Style)</span> AI Voices
+          </p>
+        </div>
+
+        <!-- Audio & Voice Controls -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <button id="voiceModeBtn" class="cyber-btn px-4 py-2.5 rounded-xl bg-slate-900/90 border border-cyber-cyan/50 text-cyber-cyan text-xs font-display font-bold tracking-wider flex items-center gap-2">
+            <span>🎙️</span>
+            <span id="voiceModeLabel">VOICE: MIXED (ASIAN + DOOM)</span>
+          </button>
+
+          <button id="sfxToggleBtn" class="cyber-btn-green px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-cyber-green/50 text-cyber-green text-xs font-display font-bold tracking-wider">
+            🔊 SFX: ON
+          </button>
+
+          <button id="musicToggleBtn" class="cyber-btn-magenta px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-cyber-magenta/50 text-cyber-magenta text-xs font-display font-bold tracking-wider">
+            🎵 MUSIC: OFF
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Dashboard Counters -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5">
+        <div class="rounded-xl bg-slate-950/80 border border-cyber-cyan/30 p-3.5 text-center">
+          <div class="text-[11px] font-display tracking-widest text-slate-400">TOTAL ENGINES</div>
+          <div id="statTotal" class="font-display text-2xl sm:text-3xl font-black text-cyber-cyan mt-0.5">100</div>
+        </div>
+        <div class="rounded-xl bg-slate-950/80 border border-cyber-green/40 p-3.5 text-center">
+          <div class="text-[11px] font-display tracking-widest text-slate-400">VISITED</div>
+          <div id="statVisited" class="font-display text-2xl sm:text-3xl font-black text-cyber-green mt-0.5">0</div>
+        </div>
+        <div class="rounded-xl bg-slate-950/80 border border-slate-600/50 p-3.5 text-center">
+          <div class="text-[11px] font-display tracking-widest text-slate-400">NOT VISITED</div>
+          <div id="statNotVisited" class="font-display text-2xl sm:text-3xl font-black text-sky-300 mt-0.5">100</div>
+        </div>
+        <div class="rounded-xl bg-slate-950/80 border border-cyber-red/40 p-3.5 text-center">
+          <div class="text-[11px] font-display tracking-widest text-slate-400">DELETED VAULT</div>
+          <div id="statDeleted" class="font-display text-2xl sm:text-3xl font-black text-cyber-red mt-0.5">0</div>
+        </div>
+      </div>
+
+      <!-- Vault Action Buttons -->
+      <div class="flex flex-wrap items-center gap-3 mt-4 pt-4 border-t border-slate-800/80">
+        <button id="openHistoryBtn" class="cyber-btn-green px-4 py-2.5 rounded-xl bg-cyber-green/15 border border-cyber-green/60 text-cyber-green text-xs sm:text-sm font-display font-bold tracking-wider flex items-center gap-2">
+          📜 PERMANENT VISITED HISTORY (<span id="btnHistoryCount">0</span>)
+        </button>
+        <button id="openDeletedBtn" class="cyber-btn-red px-4 py-2.5 rounded-xl bg-cyber-red/15 border border-cyber-red/60 text-cyber-red text-xs sm:text-sm font-display font-bold tracking-wider flex items-center gap-2">
+          🗑️ DELETED HISTORY VAULT (<span id="btnDeletedCount">0</span>)
+        </button>
+        <button id="clearAllShortcutBtn" class="cyber-btn-magenta ml-auto px-4 py-2.5 rounded-xl bg-cyber-magenta/15 border border-cyber-magenta/50 text-cyber-magenta text-xs font-display font-bold tracking-wider">
+          🔐 LOCK &amp; CLEAR HISTORY
+        </button>
+      </div>
+    </header>
+
+    <!-- Search & Filters Bar -->
+    <section class="rounded-2xl border border-slate-800 bg-cyber-panel/80 backdrop-blur-md p-4 mb-6 space-y-4">
+      <div class="flex flex-col md:flex-row gap-3">
+        <!-- Search Input -->
+        <div class="relative flex-1">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-cyber-cyan">🔍</span>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search 100 AI game engines (e.g., Rosebud, Bolt, 3D, Godot, WebSim)..."
+            class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-950/90 border border-cyber-cyan/30 focus:border-cyber-cyan focus:outline-none text-sm text-white placeholder-slate-500 transition-all duration-300"
+          />
+        </div>
+
+        <!-- Status Filter -->
+        <div class="flex flex-wrap gap-2">
+          <button data-status="ALL" class="status-filter-btn px-4 py-2.5 rounded-xl text-xs font-display font-bold bg-cyber-cyan text-slate-950 border border-cyber-cyan">
+            ALL
+          </button>
+          <button data-status="VISITED" class="status-filter-btn px-4 py-2.5 rounded-xl text-xs font-display font-bold bg-slate-900 text-cyber-green border border-cyber-green/40">
+            VISITED
+          </button>
+          <button data-status="NOT_VISITED" class="status-filter-btn px-4 py-2.5 rounded-xl text-xs font-display font-bold bg-slate-900 text-sky-300 border border-sky-400/30">
+            NOT VISITED
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="categoryFilters" class="flex flex-wrap gap-2"></div>
+    </section>
+
+    <!-- Results Count Indicator -->
+    <div class="flex items-center justify-between mb-4 px-1">
+      <p id="resultsInfo" class="text-xs sm:text-sm text-slate-400 font-medium">Showing 100 of 100 engines</p>
+      <p class="text-xs text-slate-500">Tip: Click outside any modal for <span class="text-cyber-amber font-semibold">fireworks / lightning</span> burst FX!</p>
+    </div>
+
+    <!-- Main 100 Engines Grid -->
+    <main id="enginesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 pb-16"></main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[120] flex flex-col gap-2 max-w-sm"></div>
+
+  <!-- MODAL: PERMANENT VISITED HISTORY -->
+  <div id="historyModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 modal-backdrop">
+    <div class="w-full max-w-3xl max-h-[85vh] flex flex-col rounded-2xl border border-cyber-green/60 bg-cyber-panel shadow-[0_0_40px_rgba(0,255,157,0.2)] overflow-hidden">
+      <div class="p-5 border-b border-slate-800 flex items-center justify-between gap-3">
+        <div>
+          <h2 class="font-display text-lg sm:text-xl font-black text-cyber-green">📜 PERMANENT VISITED HISTORY</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Saved permanently in localStorage. Deleting requires password <span class="text-cyber-amber font-mono">codegeas</span>.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="deleteAllHistoryBtn" class="cyber-btn-red px-3 py-2 rounded-lg bg-cyber-red/20 border border-cyber-red/60 text-cyber-red text-xs font-display font-bold">
+            DELETE ALL
+          </button>
+          <button class="close-modal-btn px-3 py-2 rounded-lg bg-slate-800 text-slate-300 hover:text-white text-xs font-bold">✕</button>
+        </div>
+      </div>
+      <div id="historyList" class="p-5 overflow-y-auto space-y-3 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: DELETED HISTORY VAULT -->
+  <div id="deletedModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 modal-backdrop">
+    <div class="w-full max-w-3xl max-h-[85vh] flex flex-col rounded-2xl border border-cyber-red/60 bg-cyber-panel shadow-[0_0_40px_rgba(255,42,109,0.22)] overflow-hidden">
+      <div class="p-5 border-b border-slate-800 flex items-center justify-between gap-3">
+        <div>
+          <h2 class="font-display text-lg sm:text-xl font-black text-cyber-red">🗑️ DELETED HISTORY VAULT</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Accidentally deleted? Retrieve/Restore back to Visited using password <span class="text-cyber-amber font-mono">codegeas</span>.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="restoreAllDeletedBtn" class="cyber-btn-green px-3 py-2 rounded-lg bg-cyber-green/20 border border-cyber-green/60 text-cyber-green text-xs font-display font-bold">
+            RESTORE ALL
+          </button>
+          <button class="close-modal-btn px-3 py-2 rounded-lg bg-slate-800 text-slate-300 hover:text-white text-xs font-bold">✕</button>
+        </div>
+      </div>
+      <div id="deletedList" class="p-5 overflow-y-auto space-y-3 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: PASSWORD VERIFICATION (codegeas) -->
+  <div id="passwordModal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4 modal-backdrop">
+    <div id="passwordModalCard" class="w-full max-w-md rounded-2xl border border-cyber-magenta/70 bg-cyber-panel p-6 shadow-[0_0_45px_rgba(255,0,229,0.3)] transition-all">
+      <div class="flex items-center justify-between mb-3">
+        <span class="px-2.5 py-1 rounded-md bg-cyber-magenta/20 border border-cyber-magenta/50 text-cyber-magenta font-display text-[11px] font-bold tracking-widest">
+          SECURITY OVERRIDE
+        </span>
+        <button class="close-modal-btn text-slate-400 hover:text-white text-sm font-bold">✕</button>
+      </div>
+      <h3 id="passwordModalTitle" class="font-display text-xl font-black text-white">ENTER ACCESS CODE</h3>
+      <p id="passwordModalDesc" class="text-xs text-slate-300 mt-1 mb-4">
+        Authorization required to modify permanent vault records.
+      </p>
+
+      <input
+        id="passwordInput"
+        type="password"
+        placeholder="Enter password..."
+        autocomplete="off"
+        class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-cyber-cyan/40 focus:border-cyber-magenta focus:outline-none text-white font-mono tracking-widest text-sm mb-3"
+      />
+      <p id="passwordErrorMsg" class="hidden text-xs font-display font-bold text-cyber-red mb-3 tracking-wide">
+        ⚠ ACCESS DENIED — WRONG PASSWORD!
+      </p>
+
+      <div class="flex items-center gap-2 justify-end">
+        <button class="close-modal-btn px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-display font-bold">
+          CANCEL
+        </button>
+        <button id="confirmPasswordBtn" class="cyber-btn-magenta px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyber-magenta to-cyber-cyan text-slate-950 text-xs font-display font-black tracking-wider">
+          UNLOCK &amp; EXECUTE
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * 1. CORE DATA: ALL 100 FREE TEXT-TO-AI GAME ENGINES (5 CATEGORIES)
+     *************************************************************************/
+    const CATEGORIES = [
+      { id: 'ALL', label: 'ALL (100)' },
+      { id: '1', label: '1. Text-to-Game AI Makers (20)' },
+      { id: '2', label: '2. Full-Stack Vibe Coding (25)' },
+      { id: '3', label: '3. No-Code & AI Game Engines (20)' },
+      { id: '4', label: '4. Fiction, VN & Puzzle (15)' },
+      { id: '5', label: '5. AI Coding Agents & Web (20)' }
+    ];
+
+    const ENGINES = [
+      // 1. Dedicated Text-to-Game AI Makers (1-20)
+      { id: 1, name: 'Rosebud AI', url: 'https://rosebud.ai', cat: '1', desc: 'Rosie agent with 8,000 free weekly credits and live code tab.', tags: ['AI', '2D', '3D'] },
+      { id: 2, name: 'Astrocade', url: 'https://astrocade.com', cat: '1', desc: 'Free text-to-game generation & publishing with built-in leaderboards.', tags: ['AI', '2D', 'FREE'] },
+      { id: 3, name: 'PlayDrop', url: 'https://playdrop.ai', cat: '1', desc: 'Daily free credits for 2D & 3D browser games with shareable links.', tags: ['AI', '2D', '3D'] },
+      { id: 4, name: 'Manus', url: 'https://manus.im', cat: '1', desc: 'Game Dev Mode with 300 daily refresh credits and single-asset editing.', tags: ['AI', '2D', '3D'] },
+      { id: 5, name: 'Instaplay', url: 'https://instaplay.ai', cat: '1', desc: 'Prompt-first game maker supporting up to 4-player multiplayer.', tags: ['AI', 'MULTI'] },
+      { id: 6, name: 'Gameer', url: 'https://gameer.io', cat: '1', desc: 'Text-to-game with AI video scenes and dynamic NPCs.', tags: ['AI', '3D', 'NPC'] },
+      { id: 7, name: 'Jabali Studio', url: 'https://jabali.ai', cat: '1', desc: 'Bali agent builds browser games exportable to Phaser/Three.js/Godot.', tags: ['AI', '2D', '3D'] },
+      { id: 8, name: 'WizardGenie', url: 'https://sorceress.games', cat: '1', desc: 'Outputs real Phaser or Three.js project files with zero lock-in.', tags: ['AI', '2D', '3D'] },
+      { id: 9, name: 'Google Project Genie', url: 'https://labs.google', cat: '1', desc: 'Generates navigable interactive worlds from text or image prompts.', tags: ['AI', '3D', 'WORLD'] },
+      { id: 10, name: 'Giz.ai', url: 'https://giz.ai', cat: '1', desc: 'Free browser-based prompt-to-game generator.', tags: ['AI', '2D', 'FREE'] },
+      { id: 11, name: 'Kinetix', url: 'https://kinetix.tech', cat: '1', desc: 'AI game & 3D emote/world creation tools.', tags: ['AI', '3D'] },
+      { id: 12, name: 'FRVR AI', url: 'https://frvr.com', cat: '1', desc: 'Text-to-game platform for instant web games.', tags: ['AI', '2D'] },
+      { id: 13, name: 'Ludo.ai', url: 'https://ludo.ai', cat: '1', desc: 'Game ideation, mechanics generator, and playable prototyping.', tags: ['AI', 'DESIGN'] },
+      { id: 14, name: 'Scenario', url: 'https://scenario.com', cat: '1', desc: 'AI engine for game assets, sprites, and interactive prototypes.', tags: ['AI', '2D', 'ART'] },
+      { id: 15, name: 'Layer.ai', url: 'https://layer.ai', cat: '1', desc: 'Game art and asset pipeline with workflow builders.', tags: ['AI', 'ART'] },
+      { id: 16, name: 'Inworld AI', url: 'https://inworld.ai', cat: '1', desc: 'AI-powered NPCs with autonomous memory and voice.', tags: ['AI', 'NPC', 'VOICE'] },
+      { id: 17, name: 'Convai', url: 'https://convai.com', cat: '1', desc: 'Conversational AI characters for web and 3D games.', tags: ['AI', '3D', 'NPC'] },
+      { id: 18, name: 'Charisma.ai', url: 'https://charisma.ai', cat: '1', desc: 'No-code interactive storytelling and game dialogue engine.', tags: ['AI', 'STORY'] },
+      { id: 19, name: 'AI Dungeon', url: 'https://aidungeon.com', cat: '1', desc: 'Unlimited text-based RPG and adventure game generator.', tags: ['AI', 'RPG'] },
+      { id: 20, name: 'Friends & Fables', url: 'https://fables.gg', cat: '1', desc: 'AI tabletop RPG and world-building game generator.', tags: ['AI', 'RPG'] },
+
+      // 2. Full-Stack Vibe Coding Builders (21-45)
+      { id: 21, name: 'Google AI Studio', url: 'https://aistudio.google.com', cat: '2', desc: 'Free prototyping with Gemini coding agent & full project downloads.', tags: ['AI', '2D', '3D'] },
+      { id: 22, name: 'Bolt.new', url: 'https://bolt.new', cat: '2', desc: 'Generous free daily token allowance with instant code & preview.', tags: ['AI', '2D', '3D'] },
+      { id: 23, name: 'v0 by Vercel', url: 'https://v0.dev', cat: '2', desc: 'Free daily messages; crisp UI, Tailwind & canvas games.', tags: ['AI', '2D', 'UI'] },
+      { id: 24, name: 'Firebase Studio', url: 'https://firebase.google.com', cat: '2', desc: 'Free Google cloud workspace with built-in Gemini AI builder.', tags: ['AI', 'FULLSTACK'] },
+      { id: 25, name: 'CodeSandbox', url: 'https://codesandbox.io', cat: '2', desc: 'AI prompt builder with instant browser preview for JS/Three.js.', tags: ['AI', '3D'] },
+      { id: 26, name: 'StackBlitz', url: 'https://stackblitz.com', cat: '2', desc: 'Instant browser IDE running Bolt and custom JS game templates.', tags: ['AI', '2D'] },
+      { id: 27, name: 'Replit', url: 'https://replit.com', cat: '2', desc: 'AI Agent builder and built-in hosting on free starter tier.', tags: ['AI', 'HOST'] },
+      { id: 28, name: 'Zite', url: 'https://zite.com', cat: '2', desc: 'Similar to Base44 with 50 free starter AI credits.', tags: ['AI', 'APP'] },
+      { id: 29, name: 'Vibecode', url: 'https://vibecodeapp.com', cat: '2', desc: 'Free first full app or game build on new accounts.', tags: ['AI', 'APP'] },
+      { id: 30, name: 'Rork', url: 'https://rork.app', cat: '2', desc: 'Prompt-to-app and React web/mobile game builder.', tags: ['AI', 'MOBILE'] },
+      { id: 31, name: 'Create.xyz', url: 'https://create.xyz', cat: '2', desc: 'Text-to-app and mini-game builder with generous free tier.', tags: ['AI', '2D'] },
+      { id: 32, name: 'Databutton', url: 'https://databutton.com', cat: '2', desc: 'AI app builder powered by a reasoning agent.', tags: ['AI', 'APP'] },
+      { id: 33, name: 'Softgen', url: 'https://softgen.ai', cat: '2', desc: 'Full-stack web app generator from plain text prompts.', tags: ['AI', 'APP'] },
+      { id: 34, name: 'Marblism', url: 'https://marblism.com', cat: '2', desc: 'Generates full web app architecture from a single prompt.', tags: ['AI', 'FULLSTACK'] },
+      { id: 35, name: 'Pico Apps', url: 'https://picoapps.xyz', cat: '2', desc: 'Fast single-page web app and mini-game generator.', tags: ['AI', '2D'] },
+      { id: 36, name: 'WebSim', url: 'https://websim.ai', cat: '2', desc: 'Unlimited remixing for playable HTML5, Three.js & Web Audio games.', tags: ['AI', '2D', '3D'] },
+      { id: 37, name: 'Claude Artifacts', url: 'https://claude.ai', cat: '2', desc: 'Free daily resets; excels at single-file HTML/CSS/JS live games.', tags: ['AI', '2D', '3D'] },
+      { id: 38, name: 'ChatGPT Canvas', url: 'https://chatgpt.com', cat: '2', desc: 'Free daily access to run and edit HTML5/JS games live in Canvas.', tags: ['AI', '2D'] },
+      { id: 39, name: 'Gemini Canvas', url: 'https://gemini.google.com', cat: '2', desc: 'Renders playable HTML/JS/Three.js games directly in Canvas view.', tags: ['AI', '2D', '3D'] },
+      { id: 40, name: 'DeepSite', url: 'https://huggingface.co/spaces', cat: '2', desc: 'Free community-hosted DeepSeek/Qwen website & game builder.', tags: ['AI', 'FREE'] },
+      { id: 41, name: 'Qwen Artifacts', url: 'https://chat.qwen.ai', cat: '2', desc: 'Free HTML5 game generation and preview with no strict credit wall.', tags: ['AI', '2D', 'FREE'] },
+      { id: 42, name: 'Poe App Creator', url: 'https://poe.com', cat: '2', desc: 'Create playable web apps & games using multiple AI models.', tags: ['AI', 'MULTI'] },
+      { id: 43, name: 'Val Town', url: 'https://val.town', cat: '2', desc: 'AI-assisted JS/TS playground with instant game hosting.', tags: ['AI', 'JS'] },
+      { id: 44, name: 'Glitch', url: 'https://glitch.com', cat: '2', desc: 'Free web app/game hosting and live remixing platform.', tags: ['HOST', 'FREE'] },
+      { id: 45, name: 'CodePen', url: 'https://codepen.io', cat: '2', desc: 'Paste and host single-file HTML/CSS/JS games free forever.', tags: ['HOST', '2D'] },
+
+      // 3. No-Code & AI-Assisted Game Engines (46-65)
+      { id: 46, name: 'GDevelop', url: 'https://gdevelop.io', cat: '3', desc: 'Open-source no-code 2D/3D engine with built-in AI assistant.', tags: ['NO-CODE', '2D', '3D'] },
+      { id: 47, name: 'Construct 3', url: 'https://construct.net', cat: '3', desc: 'Browser-based 2D no-code game engine with free edition.', tags: ['NO-CODE', '2D'] },
+      { id: 48, name: 'Buildbox', url: 'https://buildbox.com', cat: '3', desc: 'Drag-and-drop 2D/3D game maker with integrated AI tools.', tags: ['NO-CODE', '2D', '3D'] },
+      { id: 49, name: 'Summer Engine', url: 'https://summer.engine', cat: '3', desc: 'AI-assisted editable game engine.', tags: ['AI', '3D'] },
+      { id: 50, name: 'Roblox Studio', url: 'https://create.roblox.com', cat: '3', desc: 'Free engine with built-in AI code & 3D scene generator.', tags: ['AI', '3D', 'MULTI'] },
+      { id: 51, name: 'Fortnite Creative / UEFN', url: 'https://create.fortnite.com', cat: '3', desc: 'Unreal-powered 3D worlds and game logic with AI tools.', tags: ['3D', 'REALISTIC'] },
+      { id: 52, name: 'Core Games', url: 'https://coregames.com', cat: '3', desc: 'Free Unreal-powered multiplayer game creation platform.', tags: ['3D', 'MULTI'] },
+      { id: 53, name: 'YAHAHA', url: 'https://yahaha.com', cat: '3', desc: 'No-code 3D multiplayer creator with AI asset generation.', tags: ['NO-CODE', '3D', 'AI'] },
+      { id: 54, name: 'Dot Big Bang', url: 'https://dotbigbang.com', cat: '3', desc: 'Free browser-based multiplayer voxel game engine.', tags: ['3D', 'MULTI'] },
+      { id: 55, name: 'HiberWorld', url: 'https://hiberworld.com', cat: '3', desc: 'No-code browser 3D world and game maker.', tags: ['NO-CODE', '3D'] },
+      { id: 56, name: 'Spatial', url: 'https://spatial.io', cat: '3', desc: 'No-code 3D/VR interactive space and game builder.', tags: ['3D', 'VR'] },
+      { id: 57, name: 'Spline', url: 'https://spline.design', cat: '3', desc: 'Interactive 3D web/game design with AI generation & HTML export.', tags: ['AI', '3D'] },
+      { id: 58, name: 'PlayCanvas', url: 'https://playcanvas.com', cat: '3', desc: 'Cloud WebGL/3D game engine free for public projects.', tags: ['3D', 'WEBGL'] },
+      { id: 59, name: 'Ct.js', url: 'https://ctjs.rocks', cat: '3', desc: 'Free open-source 2D web game editor.', tags: ['2D', 'FREE'] },
+      { id: 60, name: 'MicroStudio', url: 'https://microstudio.dev', cat: '3', desc: 'Free all-in-one browser game engine with sprite & sound editors.', tags: ['2D', 'FREE'] },
+      { id: 61, name: 'Flowlab', url: 'https://flowlab.io', cat: '3', desc: 'Visual no-code browser game creator.', tags: ['NO-CODE', '2D'] },
+      { id: 62, name: 'Stencyl', url: 'https://stencyl.com', cat: '3', desc: 'Block-based no-code game creation tool.', tags: ['NO-CODE', '2D'] },
+      { id: 63, name: 'GameMaker', url: 'https://gamemaker.io', cat: '3', desc: 'Free for non-commercial projects with visual drag-and-drop.', tags: ['2D', 'FREE'] },
+      { id: 64, name: 'Godot Engine', url: 'https://godotengine.org', cat: '3', desc: '100% free open-source 2D/3D engine ideal with AI assistants.', tags: ['2D', '3D', 'FREE'] },
+      { id: 65, name: 'Unity', url: 'https://unity.com', cat: '3', desc: 'Industry 2D/3D engine featuring Unity Muse AI tools.', tags: ['3D', 'REALISTIC', 'AI'] },
+
+      // 4. Interactive Fiction, Visual Novel & Puzzle Game Makers (66-80)
+      { id: 66, name: 'Twine', url: 'https://twinery.org', cat: '4', desc: '100% free open-source tool exporting standalone HTML story games.', tags: ['STORY', 'FREE'] },
+      { id: 67, name: 'Ink / Inky', url: 'https://inklestudios.com/ink', cat: '4', desc: 'Free narrative scripting tool for interactive web stories.', tags: ['STORY', 'FREE'] },
+      { id: 68, name: "Ren'Py", url: 'https://renpy.org', cat: '4', desc: 'Free visual novel engine exportable to HTML5 web.', tags: ['VN', '2D', 'FREE'] },
+      { id: 69, name: 'TyranoBuilder', url: 'https://tyranobuilder.com', cat: '4', desc: 'Drag-and-drop visual novel maker.', tags: ['VN', 'NO-CODE'] },
+      { id: 70, name: 'Kocho', url: 'https://kocho.io', cat: '4', desc: 'No-code visual novel engine.', tags: ['VN', 'NO-CODE'] },
+      { id: 71, name: 'Narrat', url: 'https://narrat.dev', cat: '4', desc: 'Free web-based RPG and narrative game engine.', tags: ['RPG', 'FREE'] },
+      { id: 72, name: 'RPG Playground', url: 'https://rpgplayground.com', cat: '4', desc: 'Free browser-based no-code RPG maker.', tags: ['RPG', 'NO-CODE'] },
+      { id: 73, name: 'Bitsy', url: 'https://bitsy.org', cat: '4', desc: 'Free retro pixel exploration game tool (exports single HTML).', tags: ['2D', 'PIXEL'] },
+      { id: 74, name: 'Flickgame', url: 'https://flickgame.org', cat: '4', desc: 'Free browser tool for clickable hypertext art games.', tags: ['2D', 'FREE'] },
+      { id: 75, name: 'PuzzleScript', url: 'https://puzzlescript.net', cat: '4', desc: 'Free HTML5 puzzle game engine directly in your browser.', tags: ['PUZZLE', '2D'] },
+      { id: 76, name: 'Scratch', url: 'https://scratch.mit.edu', cat: '4', desc: '100% free visual block-based game maker.', tags: ['NO-CODE', '2D'] },
+      { id: 77, name: 'TurboWarp', url: 'https://turbowarp.org', cat: '4', desc: 'Faster Scratch compiler exporting standalone HTML files.', tags: ['NO-CODE', '2D'] },
+      { id: 78, name: 'MakeCode Arcade', url: 'https://arcade.makecode.com', cat: '4', desc: 'Free retro 2D game maker from Microsoft.', tags: ['2D', 'PIXEL'] },
+      { id: 79, name: 'Gandi IDE', url: 'https://getgandi.com', cat: '4', desc: 'Collaborative multiplayer no-code game IDE.', tags: ['MULTI', 'NO-CODE'] },
+      { id: 80, name: "Julian's Editor", url: 'https://julianseditor.com', cat: '4', desc: 'Mobile & web no-code game maker with asset creator.', tags: ['NO-CODE', 'MOBILE'] },
+
+      // 5. AI Coding Agents & No-Code Web Builders (81-100)
+      { id: 81, name: 'Cursor', url: 'https://cursor.com', cat: '5', desc: 'Free Hobby tier AI editor for multi-file game repos.', tags: ['AI', 'IDE'] },
+      { id: 82, name: 'Windsurf', url: 'https://windsurf.com', cat: '5', desc: 'AI editor with free cascade agent credits.', tags: ['AI', 'IDE'] },
+      { id: 83, name: 'Trae', url: 'https://trae.ai', cat: '5', desc: 'Free ByteDance AI IDE with generous model access.', tags: ['AI', 'FREE'] },
+      { id: 84, name: 'Kiro', url: 'https://kiro.dev', cat: '5', desc: 'Spec-driven AI IDE from AWS.', tags: ['AI', 'IDE'] },
+      { id: 85, name: 'Cline', url: 'https://cline.bot', cat: '5', desc: 'Open-source AI agent compatible with free API keys.', tags: ['AI', 'FREE'] },
+      { id: 86, name: 'Roo Code', url: 'https://roocode.com', cat: '5', desc: 'Autonomous AI agent extension with free API support.', tags: ['AI', 'AGENT'] },
+      { id: 87, name: 'Aider', url: 'https://aider.chat', cat: '5', desc: 'Open-source AI pair programmer.', tags: ['AI', 'FREE'] },
+      { id: 88, name: 'OpenHands', url: 'https://all-hands.dev', cat: '5', desc: 'Open-source autonomous AI software & game developer.', tags: ['AI', 'AGENT'] },
+      { id: 89, name: 'Bubble', url: 'https://bubble.io', cat: '5', desc: 'No-code web app builder (free to build & test).', tags: ['NO-CODE', 'WEB'] },
+      { id: 90, name: 'FlutterFlow', url: 'https://flutterflow.io', cat: '5', desc: 'Visual app/game UI builder with AI page generator.', tags: ['NO-CODE', 'AI'] },
+      { id: 91, name: 'WeWeb', url: 'https://weweb.io', cat: '5', desc: 'No-code frontend builder with AI assistant.', tags: ['NO-CODE', 'AI'] },
+      { id: 92, name: 'Toddle', url: 'https://toddle.dev', cat: '5', desc: 'Visual web app builder running in your browser.', tags: ['NO-CODE', 'WEB'] },
+      { id: 93, name: 'Plasmic', url: 'https://plasmic.app', cat: '5', desc: 'Visual page and interactive component builder.', tags: ['NO-CODE', 'UI'] },
+      { id: 94, name: 'Framer', url: 'https://framer.com', cat: '5', desc: 'AI web builder with rich interactive animations.', tags: ['AI', 'WEB'] },
+      { id: 95, name: 'Webflow', url: 'https://webflow.com', cat: '5', desc: 'Visual web builder supporting custom JS game embeds.', tags: ['NO-CODE', 'WEB'] },
+      { id: 96, name: 'Dorik', url: 'https://dorik.com', cat: '5', desc: 'AI website builder with custom HTML/JS game embeds.', tags: ['AI', 'WEB'] },
+      { id: 97, name: 'Durable', url: 'https://durable.co', cat: '5', desc: 'Instant AI website generator.', tags: ['AI', 'WEB'] },
+      { id: 98, name: '10Web', url: 'https://10web.io', cat: '5', desc: 'AI-powered web builder.', tags: ['AI', 'WEB'] },
+      { id: 99, name: 'Glide', url: 'https://glideapps.com', cat: '5', desc: 'No-code app builder powered by spreadsheets/data.', tags: ['NO-CODE', 'APP'] },
+      { id: 100, name: 'Softr', url: 'https://softr.io', cat: '5', desc: 'No-code portal and directory builder with free tier.', tags: ['NO-CODE', 'FREE'] }
+    ];
+
+    /*************************************************************************
+     * 2. STATE & PERSISTENCE (localStorage)
+     *************************************************************************/
+    const STORAGE_KEY_VISITED = 'ai_engines_2026_visited_v1';
+    const STORAGE_KEY_DELETED = 'ai_engines_2026_deleted_v1';
+    const VAULT_PASSWORD = 'codegeas';
+
+    let visitedMap = JSON.parse(localStorage.getItem(STORAGE_KEY_VISITED) || '{}');
+    let deletedList = JSON.parse(localStorage.getItem(STORAGE_KEY_DELETED) || '[]');
+
+    let currentCategory = 'ALL';
+    let currentStatus = 'ALL';
+    let searchQuery = '';
+    let pendingAuthAction = null; // Callback executed when password 'codegeas' succeeds
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY_VISITED, JSON.stringify(visitedMap));
+      localStorage.setItem(STORAGE_KEY_DELETED, JSON.stringify(deletedList));
+      updateCounters();
+    }
+
+    function formatNow() {
+      return new Date().toLocaleString('en-PH', {
+        year: 'numeric', month: 'short', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', second: '2-digit'
+      });
+    }
+
+    /*************************************************************************
+     * 3. WEB AUDIO API: PROCEDURAL SFX & CYBERPUNK SYNTH MUSIC
+     *************************************************************************/
+    let audioCtx = null;
+    let sfxEnabled = true;
+    let musicEnabled = false;
+    let musicInterval = null;
+    let musicStep = 0;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(freq, duration = 0.12, type = 'sine', vol = 0.08, slideTo = null) {
+      if (!sfxEnabled) return;
+      initAudio();
+      if (!audioCtx) return;
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      if (slideTo) {
+        osc.frequency.exponentialRampToValueAtTime(slideTo, audioCtx.currentTime + duration);
+      }
+
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    const SFX = {
+      hover: () => playTone(620, 0.06, 'sine', 0.025, 880),
+      click: () => {
+        playTone(440, 0.1, 'triangle', 0.08, 880);
+        setTimeout(() => playTone(880, 0.15, 'sine', 0.06, 1320), 60);
+      },
+      success: () => {
+        playTone(523.25, 0.15, 'triangle', 0.09);
+        setTimeout(() => playTone(659.25, 0.15, 'triangle', 0.09), 90);
+        setTimeout(() => playTone(783.99, 0.25, 'sine', 0.1), 180);
+      },
+      error: () => {
+        playTone(160, 0.25, 'sawtooth', 0.12, 95);
+        setTimeout(() => playTone(120, 0.35, 'square', 0.11, 70), 140);
+      },
+      del: () => {
+        playTone(320, 0.25, 'sawtooth', 0.07, 80);
+      },
+      restore: () => {
+        playTone(300, 0.12, 'sine', 0.07, 600);
+        setTimeout(() => playTone(600, 0.22, 'triangle', 0.08, 950), 90);
+      },
+      firework: () => {
+        playTone(900, 0.08, 'sine', 0.05, 1800);
+        setTimeout(() => playTone(220, 0.18, 'sawtooth', 0.04, 60), 60);
+      }
+    };
+
+    function startMusic() {
+      initAudio();
+      if (musicInterval) return;
+      // Dramatic cyberpunk / Doom-heroic chord progression in D minor
+      const bassNotes = [73.42, 73.42, 58.27, 65.41]; // D2, D2, Bb1, C2
+      const arpNotes = [293.66, 349.23, 440.00, 587.33, 523.25, 440.00, 349.23, 329.63];
+
+      musicInterval = setInterval(() => {
+        if (!musicEnabled || !audioCtx) return;
+        const b = bassNotes[Math.floor(musicStep / 4) % bassNotes.length];
+        const a = arpNotes[musicStep % arpNotes.length];
+
+        // Sub bass pulse
+        if (musicStep % 2 === 0) {
+          const oscB = audioCtx.createOscillator();
+          const gainB = audioCtx.createGain();
+          oscB.type = 'sawtooth';
+          oscB.frequency.setValueAtTime(b, audioCtx.currentTime);
+          gainB.gain.setValueAtTime(0.035, audioCtx.currentTime);
+          gainB.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.42);
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(240, audioCtx.currentTime);
+          oscB.connect(filter);
+          filter.connect(gainB);
+          gainB.connect(audioCtx.destination);
+          oscB.start();
+          oscB.stop(audioCtx.currentTime + 0.45);
+        }
+
+        // Heroic cyberpunk arpeggio
+        const oscA = audioCtx.createOscillator();
+        const gainA = audioCtx.createGain();
+        oscA.type = 'triangle';
+        oscA.frequency.setValueAtTime(a, audioCtx.currentTime);
+        gainA.gain.setValueAtTime(0.025, audioCtx.currentTime);
+        gainA.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+        oscA.connect(gainA);
+        gainA.connect(audioCtx.destination);
+        oscA.start();
+        oscA.stop(audioCtx.currentTime + 0.28);
+
+        musicStep++;
+      }, 280);
+    }
+
+    function stopMusic() {
+      if (musicInterval) {
+        clearInterval(musicInterval);
+        musicInterval = null;
+      }
+    }
+
+    /*************************************************************************
+     * 4. DUAL AI VOICE PERSONAS (MIXED ASIAN & DOOM AVENGERS-STYLE)
+     *************************************************************************/
+    let voiceMode = 'MIXED'; // 'MIXED' | 'ASIAN' | 'DOOM'
+    let cachedVoices = [];
+
+    function loadVoices() {
+      if ('speechSynthesis' in window) {
+        cachedVoices = window.speechSynthesis.getVoices();
+      }
+    }
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function speakAI(text, forcePersona = null) {
+      if (!('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        const persona = forcePersona || (voiceMode === 'MIXED'
+          ? (Math.random() > 0.5 ? 'ASIAN' : 'DOOM')
+          : voiceMode);
+
+        if (cachedVoices.length === 0) loadVoices();
+
+        if (persona === 'ASIAN') {
+          // Prefer Asian English / Filipino / Japanese / Korean / Chinese voices
+          const asianVoice = cachedVoices.find(v =>
+            /fil|tl|ph|en-sg|en-in|en-ph|ja|ko|zh|aria|samantha/i.test(v.lang + ' ' + v.name)
+          );
+          if (asianVoice) utter.voice = asianVoice;
+          utter.pitch = 1.18;
+          utter.rate = 1.08;
+        } else {
+          // Doom (Avengers-style) deep menacing voice
+          const deepVoice = cachedVoices.find(v =>
+            /male|david|mark|george|daniel|fred|alex/i.test(v.name)
+          );
+          if (deepVoice) utter.voice = deepVoice;
+          utter.pitch = 0.55;
+          utter.rate = 0.85;
+        }
+        utter.volume = 0.9;
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        // Silent fallback if speech synthesis is blocked
+      }
+    }
+
+    /*************************************************************************
+     * 5. CANVAS FIREWORKS ("LUSIS") & LIGHTNING PARTICLE FX
+     *************************************************************************/
+    const fxCanvas = document.getElementById('fxCanvas');
+    const fxCtx = fxCanvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function spawnFireworks(x, y, count = 42) {
+      const colors = ['#00f5ff', '#ff00e5', '#00ff9d', '#ffb800', '#ffffff', '#ff2a6d'];
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const speed = 2.5 + Math.random() * 6.5;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          decay: 0.015 + Math.random() * 0.02,
+          size: 2 + Math.random() * 3.5,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+      SFX.firework();
+    }
+
+    function triggerLightningFlash() {
+      const overlay = document.getElementById('lightningOverlay');
+      overlay.classList.remove('lightning-active');
+      void overlay.offsetWidth; // Reflow
+      overlay.classList.add('lightning-active');
+    }
+
+    function animateFX() {
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.08; // gravity
+        p.life -= p.decay;
+
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        fxCtx.globalAlpha = p.life;
+        fxCtx.fillStyle = p.color;
+        fxCtx.shadowBlur = 12;
+        fxCtx.shadowColor = p.color;
+        fxCtx.beginPath();
+        fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        fxCtx.fill();
+      }
+      fxCtx.globalAlpha = 1;
+      fxCtx.shadowBlur = 0;
+      requestAnimationFrame(animateFX);
+    }
+    animateFX();
+
+    /*************************************************************************
+     * 6. UI RENDERING & TOAST NOTIFICATIONS
+     *************************************************************************/
+    function showToast(msg, tone = 'cyan') {
+      const container = document.getElementById('toastContainer');
+      const colors = {
+        cyan: 'border-cyber-cyan/70 text-cyber-cyan bg-slate-950/95',
+        green: 'border-cyber-green/70 text-cyber-green bg-slate-950/95',
+        red: 'border-cyber-red/70 text-cyber-red bg-slate-950/95',
+        magenta: 'border-cyber-magenta/70 text-cyber-magenta bg-slate-950/95'
+      };
+      const el = document.createElement('div');
+      el.className = `px-4 py-3 rounded-xl border text-xs font-display font-bold tracking-wide shadow-xl transition-all duration-300 ${colors[tone] || colors.cyan}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateX(20px)';
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    function updateCounters() {
+      const visitedCount = Object.keys(visitedMap).length;
+      const total = ENGINES.length;
+      const notVisited = total - visitedCount;
+      const deletedCount = deletedList.length;
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statVisited').textContent = visitedCount;
+      document.getElementById('statNotVisited').textContent = notVisited;
+      document.getElementById('statDeleted').textContent = deletedCount;
+      document.getElementById('btnHistoryCount').textContent = visitedCount;
+      document.getElementById('btnDeletedCount').textContent = deletedCount;
+    }
+
+    function renderCategoryFilters() {
+      const wrap = document.getElementById('categoryFilters');
+      wrap.innerHTML = CATEGORIES.map(cat => {
+        const active = currentCategory === cat.id;
+        return `
+          <button data-cat="${cat.id}" class="cat-filter-btn px-3 py-1.5 rounded-lg text-[11px] font-display font-bold tracking-wide border transition-all duration-300 ${
+            active
+              ? 'bg-cyber-magenta text-white border-cyber-magenta shadow-[0_0_14px_rgba(255,0,229,0.5)]'
+              : 'bg-slate-900/80 text-slate-300 border-slate-700 hover:border-cyber-magenta/60'
+          }">
+            ${cat.label}
+          </button>
+        `;
+      }).join('');
+
+      wrap.querySelectorAll('.cat-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          SFX.click();
+          currentCategory = btn.dataset.cat;
+          renderCategoryFilters();
+          renderEngines();
+        });
+      });
+    }
+
+    function renderEngines() {
+      const grid = document.getElementById('enginesGrid');
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = ENGINES.filter(eng => {
+        if (currentCategory !== 'ALL' && eng.cat !== currentCategory) return false;
+        const isVisited = !!visitedMap[eng.id];
+        if (currentStatus === 'VISITED' && !isVisited) return false;
+        if (currentStatus === 'NOT_VISITED' && isVisited) return false;
+        if (q) {
+          const hay = `${eng.name} ${eng.desc} ${eng.url} ${eng.tags.join(' ')}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('resultsInfo').textContent = `Showing ${filtered.length} of ${ENGINES.length} engines`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-16 rounded-2xl border border-slate-800 bg-cyber-panel/60">
+            <p class="font-display text-lg text-cyber-cyan">NO ENGINES MATCHED YOUR FILTER</p>
+            <p class="text-xs text-slate-400 mt-1">Try clearing your search or switching category/status.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(eng => {
+        const visitInfo = visitedMap[eng.id];
+        const isVisited = !!visitInfo;
+        const tagsHtml = eng.tags.map(t =>
+          `<span class="px-2 py-0.5 rounded bg-slate-800/90 border border-slate-700 text-[10px] font-display text-slate-300">${t}</span>`
+        ).join('');
+
+        return `
+          <article class="engine-card ${isVisited ? 'visited-card' : ''} rounded-2xl p-4 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <span class="font-display text-xs font-bold text-slate-500">#${String(eng.id).padStart(3, '0')}</span>
+                <span class="px-2.5 py-0.5 rounded-full font-display text-[10px] font-bold tracking-wider ${
+                  isVisited ? 'badge-visited' : 'badge-not-visited'
+                }">
+                  ${isVisited ? '● VISITED' : '○ NOT VISITED'}
+                </span>
+              </div>
+
+              <h3 class="font-display text-base font-bold text-white leading-snug">
+                ${eng.name}
+              </h3>
+              <p class="text-[11px] text-cyber-cyan/80 truncate mt-0.5">${eng.url.replace('https://', '')}</p>
+              <p class="text-xs text-slate-300 mt-2 leading-relaxed">${eng.desc}</p>
+
+              <div class="flex flex-wrap gap-1.5 mt-3">${tagsHtml}</div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-800/80 space-y-2">
+              ${isVisited ? `<p class="text-[10px] text-cyber-green/90 font-mono">Saved: ${visitInfo.timestamp}</p>` : ''}
+              <div class="flex items-center gap-2">
+                <button
+                  onclick="launchEngine(${eng.id})"
+                  class="flex-1 cyber-btn ${isVisited ? 'cyber-btn-green bg-cyber-green/15 border-cyber-green/60 text-cyber-green' : 'bg-cyber-cyan/15 border-cyber-cyan/60 text-cyber-cyan'} border px-3 py-2 rounded-xl text-[11px] font-display font-bold tracking-wider"
+                >
+                  🚀 LAUNCH &amp; MARK VISITED
+                </button>
+                ${isVisited ? `
+                  <button
+                    onclick="requestDeleteSingle(${eng.id})"
+                    title="Delete from Visited (Password: codegeas)"
+                    class="cyber-btn-red px-3 py-2 rounded-xl bg-cyber-red/15 border border-cyber-red/50 text-cyber-red text-[11px] font-bold"
+                  >
+                    🗑️
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Hover sound feedback
+      grid.querySelectorAll('.engine-card').forEach(card => {
+        card.addEventListener('mouseenter', () => SFX.hover());
+      });
+    }
+
+    function launchEngine(id) {
+      const eng = ENGINES.find(e => e.id === id);
+      if (!eng) return;
+
+      SFX.click();
+      visitedMap[id] = {
+        id: eng.id,
+        name: eng.name,
+        url: eng.url,
+        timestamp: formatNow()
+      };
+      saveState();
+      renderEngines();
+
+      showToast(`✅ ${eng.name} marked VISITED & saved permanently!`, 'green');
+      speakAI(`Target locked. Launching ${eng.name}. Saved to permanent history.`);
+
+      window.open(eng.url, '_blank', 'noopener,noreferrer');
+    }
+
+    /*************************************************************************
+     * 7. HISTORY VAULT, DELETED VAULT & PASSWORD SYSTEM ('codegeas')
+     *************************************************************************/
+    function renderHistoryModal() {
+      const list = document.getElementById('historyList');
+      const items = Object.values(visitedMap).reverse();
+
+      if (items.length === 0) {
+        list.innerHTML = `<div class="text-center py-10 text-slate-400 text-sm">No visited engines yet. Launch any engine to save it permanently here!</div>`;
+        return;
+      }
+
+      list.innerHTML = items.map(item => `
+        <div class="rounded-xl border border-cyber-green/30 bg-slate-950/90 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="font-display text-sm font-bold text-white">${item.name}</div>
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-xs text-cyber-cyan hover:underline">${item.url}</a>
+            <div class="text-[11px] font-mono text-cyber-green mt-0.5">Visited: ${item.timestamp}</div>
+          </div>
+          <button onclick="requestDeleteSingle(${item.id})" class="cyber-btn-red px-3 py-2 rounded-lg bg-cyber-red/20 border border-cyber-red/60 text-cyber-red text-xs font-display font-bold shrink-0">
+            🔐 DELETE
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function renderDeletedModal() {
+      const list = document.getElementById('deletedList');
+
+      if (deletedList.length === 0) {
+        list.innerHTML = `<div class="text-center py-10 text-slate-400 text-sm">Deleted History Vault is empty.</div>`;
+        return;
+      }
+
+      list.innerHTML = deletedList.map((item, idx) => `
+        <div class="rounded-xl border border-cyber-red/40 bg-slate-950/90 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="font-display text-sm font-bold text-white">${item.name}</div>
+            <div class="text-xs text-slate-400">${item.url}</div>
+            <div class="text-[11px] font-mono text-cyber-red mt-0.5">Deleted: ${item.deletedAt}</div>
+          </div>
+          <button onclick="requestRestoreSingle(${idx})" class="cyber-btn-green px-3.5 py-2 rounded-lg bg-cyber-green/20 border border-cyber-green/60 text-cyber-green text-xs font-display font-bold shrink-0">
+            🔄 RETRIEVE / RESTORE
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function openPasswordModal(title, desc, onConfirm) {
+      pendingAuthAction = onConfirm;
+      document.getElementById('passwordModalTitle').textContent = title;
+      document.getElementById('passwordModalDesc').textContent = desc;
+      document.getElementById('passwordInput').value = '';
+      document.getElementById('passwordErrorMsg').classList.add('hidden');
+      document.getElementById('passwordModalCard').classList.remove('shake-error');
+
+      const modal = document.getElementById('passwordModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('passwordInput').focus(), 100);
+    }
+
+    function verifyPasswordAndRun() {
+      const val = document.getElementById('passwordInput').value.trim();
+      const card = document.getElementById('passwordModalCard');
+      const err = document.getElementById('passwordErrorMsg');
+
+      if (val !== VAULT_PASSWORD) {
+        SFX.error();
+        triggerLightningFlash();
+        card.classList.remove('shake-error');
+        void card.offsetWidth;
+        card.classList.add('shake-error');
+        err.classList.remove('hidden');
+        speakAI('Access denied. Invalid security code.', 'DOOM');
+        showToast('❌ ACCESS DENIED! Wrong password.', 'red');
+        return;
+      }
+
+      SFX.success();
+      spawnFireworks(window.innerWidth / 2, window.innerHeight / 2, 55);
+      closeModal('passwordModal');
+      if (typeof pendingAuthAction === 'function') {
+        pendingAuthAction();
+        pendingAuthAction = null;
+      }
+    }
+
+    function requestDeleteSingle(id) {
+      const item = visitedMap[id];
+      if (!item) return;
+      openPasswordModal(
+        'DELETE FROM PERMANENT HISTORY',
+        `Enter password "codegeas" to move "${item.name}" into the Deleted History Vault.`,
+        () => {
+          deletedList.unshift({
+            ...item,
+            deletedAt: formatNow()
+          });
+          delete visitedMap[id];
+          saveState();
+          renderEngines();
+          renderHistoryModal();
+          renderDeletedModal();
+          SFX.del();
+          showToast(`🗑️ ${item.name} moved to Deleted History Vault.`, 'red');
+          speakAI(`Access granted. ${item.name} moved to deleted vault.`, 'DOOM');
+        }
+      );
+    }
+
+    function requestDeleteAll() {
+      const items = Object.values(visitedMap);
+      if (items.length === 0) {
+        showToast('Visited history is already empty.', 'cyan');
+        return;
+      }
+      openPasswordModal(
+        'CLEAR ALL VISITED HISTORY',
+        `Enter password "codegeas" to move ALL ${items.length} visited engines to the Deleted History Vault.`,
+        () => {
+          const now = formatNow();
+          items.forEach(item => deletedList.unshift({ ...item, deletedAt: now }));
+          visitedMap = {};
+          saveState();
+          renderEngines();
+          renderHistoryModal();
+          renderDeletedModal();
+          SFX.del();
+          showToast(`🗑️ Moved ${items.length} items to Deleted History Vault.`, 'red');
+          speakAI('Access granted. All visited history moved to the deleted vault.', 'DOOM');
+        }
+      );
+    }
+
+    function requestRestoreSingle(index) {
+      const item = deletedList[index];
+      if (!item) return;
+      openPasswordModal(
+        'RETRIEVE / RESTORE HISTORY',
+        `Enter password "codegeas" to restore "${item.name}" back to your active Visited list.`,
+        () => {
+          visitedMap[item.id] = {
+            id: item.id,
+            name: item.name,
+            url: item.url,
+            timestamp: item.timestamp || formatNow()
+          };
+          deletedList.splice(index, 1);
+          saveState();
+          renderEngines();
+          renderHistoryModal();
+          renderDeletedModal();
+          SFX.restore();
+          showToast(`🔄 ${item.name} restored to VISITED!`, 'green');
+          speakAI(`Access granted. ${item.name} has been restored to your history.`, 'ASIAN');
+        }
+      );
+    }
+
+    function requestRestoreAll() {
+      if (deletedList.length === 0) {
+        showToast('Deleted History Vault is empty.', 'cyan');
+        return;
+      }
+      openPasswordModal(
+        'RESTORE ALL DELETED ITEMS',
+        `Enter password "codegeas" to restore ALL ${deletedList.length} items back to Visited.`,
+        () => {
+          deletedList.forEach(item => {
+            visitedMap[item.id] = {
+              id: item.id,
+              name: item.name,
+              url: item.url,
+              timestamp: item.timestamp || formatNow()
+            };
+          });
+          const count = deletedList.length;
+          deletedList = [];
+          saveState();
+          renderEngines();
+          renderHistoryModal();
+          renderDeletedModal();
+          SFX.restore();
+          showToast(`🔄 Restored all ${count} engines back to VISITED!`, 'green');
+          speakAI('History restored. Welcome back.', 'DOOM');
+        }
+      );
+    }
+
+    /*************************************************************************
+     * 8. MODAL HELPERS & EVENT LISTENERS
+     *************************************************************************/
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeModal(id, withFX = false, x = window.innerWidth / 2, y = window.innerHeight / 2) {
+      const m = document.getElementById(id);
+      if (m.classList.contains('hidden')) return;
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+      if (withFX) {
+        spawnFireworks(x, y, 48);
+        triggerLightningFlash();
+      }
+    }
+
+    // Clicking outside a modal dismisses it with Fireworks / Lightning burst!
+    document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) {
+          closeModal(backdrop.id, true, e.clientX, e.clientY);
+        }
+      });
+    });
+
+    document.querySelectorAll('.close-modal-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const modal = btn.closest('.modal-backdrop');
+        if (modal) closeModal(modal.id, true, e.clientX, e.clientY);
+      });
+    });
+
+    // Buttons wiring
+    document.getElementById('openHistoryBtn').addEventListener('click', () => {
+      SFX.click();
+      renderHistoryModal();
+      openModal('historyModal');
+    });
+
+    document.getElementById('openDeletedBtn').addEventListener('click', () => {
+      SFX.click();
+      renderDeletedModal();
+      openModal('deletedModal');
+    });
+
+    document.getElementById('clearAllShortcutBtn').addEventListener('click', requestDeleteAll);
+    document.getElementById('deleteAllHistoryBtn').addEventListener('click', requestDeleteAll);
+    document.getElementById('restoreAllDeletedBtn').addEventListener('click', requestRestoreAll);
+
+    document.getElementById('confirmPasswordBtn').addEventListener('click', verifyPasswordAndRun);
+    document.getElementById('passwordInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') verifyPasswordAndRun();
+    });
+
+    // Search & Status filters
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderEngines();
+    });
+
+    document.querySelectorAll('.status-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        SFX.click();
+        currentStatus = btn.dataset.status;
+        document.querySelectorAll('.status-filter-btn').forEach(b => {
+          b.className = 'status-filter-btn px-4 py-2.5 rounded-xl text-xs font-display font-bold bg-slate-900 text-slate-300 border border-slate-700';
+        });
+        btn.className = 'status-filter-btn px-4 py-2.5 rounded-xl text-xs font-display font-bold bg-cyber-cyan text-slate-950 border border-cyber-cyan shadow-[0_0_12px_rgba(0,245,255,0.45)]';
+        renderEngines();
+      });
+    });
+
+    // Voice Mode Switcher
+    document.getElementById('voiceModeBtn').addEventListener('click', () => {
+      SFX.click();
+      if (voiceMode === 'MIXED') voiceMode = 'ASIAN';
+      else if (voiceMode === 'ASIAN') voiceMode = 'DOOM';
+      else voiceMode = 'MIXED';
+
+      const labels = {
+        MIXED: 'VOICE: MIXED (ASIAN + DOOM)',
+        ASIAN: 'VOICE: ASIAN AI',
+        DOOM: 'VOICE: DOOM (AVENGERS)'
+      };
+      document.getElementById('voiceModeLabel').textContent = labels[voiceMode];
+      speakAI(
+        voiceMode === 'DOOM'
+          ? 'Doom voice engaged. Welcome to the 2026 Text-to-AI Game Vault.'
+          : voiceMode === 'ASIAN'
+            ? 'Mixed Asian AI voice activated. Ready to build games!'
+            : 'Dual AI voice mode activated.'
+      );
+    });
+
+    // SFX & Music Toggles
+    document.getElementById('sfxToggleBtn').addEventListener('click', (e) => {
+      sfxEnabled = !sfxEnabled;
+      e.target.textContent = sfxEnabled ? '🔊 SFX: ON' : '🔇 SFX: OFF';
+      if (sfxEnabled) SFX.success();
+    });
+
+    document.getElementById('musicToggleBtn').addEventListener('click', (e) => {
+      musicEnabled = !musicEnabled;
+      e.target.textContent = musicEnabled ? '🎵 MUSIC: ON' : '🎵 MUSIC: OFF';
+      if (musicEnabled) {
+        startMusic();
+        showToast('🎵 Cyberpunk Synth Music Activated!', 'magenta');
+      } else {
+        stopMusic();
+      }
+    });
+
+    // Initialize App
+    window.addEventListener('load', () => {
+      updateCounters();
+      renderCategoryFilters();
+      renderEngines();
+      setTimeout(() => {
+        speakAI('Welcome to the 2026 Text-to-AI Game Vault.', 'DOOM');
+      }, 600);
+    });
+  </script>
+</body>
+</html>
